@@ -5,7 +5,15 @@ from scipy.ndimage import label
 from .colour import luminance_from_frame
 from .cover import share,summaries
 from .spatial import image_points,read_polygon
-from .values import InputError,integer,rounded,value_range
+from .values import InputError,integer,member,rounded,value_range
+
+
+REGISTER_PURPOSES=("column_position","plate_spacing")
+
+
+def register_purpose(params):
+    return member(params.get("register_purpose","column_position"),REGISTER_PURPOSES,
+                  "Saved margin register purpose")
 
 
 def margin_dark(params):
@@ -31,29 +39,51 @@ def contiguous(indices):
     return [(int(each[0]),int(each[-1])) for each in groups]
 
 
-def margin_ledger(frame,params):
-    y,left,right=original_margin_line(frame,params)
+def line_ink_pieces(frame,y,left,right,cutoff,minimum):
+    """Re-run the exact ledger rule on one saved row: native dark runs at the saved width."""
     light,native=luminance_from_frame(frame)
-    cutoff=margin_dark(params)
     line=np.zeros(frame.shape,dtype=bool)
     line[y,left:right+1]=True
     measured=line&native
     ink=measured&(light<=cutoff)
     pieces=[]
-    minimum=integer(params.get("minimum_mark_px",2),"Minimum printed mark width",1,1000)
     for start,end in contiguous(np.flatnonzero(ink[y])):
         if end-start+1>=minimum:
             pieces.append({"original_row":y,"source_start_column":start,"source_end_column":end,
                            "native_ink_pixels":end-start+1,"native_anchor_xy":[(start+end)//2,y]})
-    guide={"original_row":y,"source_columns":[left,right],"ink_maximum":cutoff,"marks":pieces,
+    return light,measured,ink,pieces
+
+
+def margin_ledger(frame,params):
+    y,left,right=original_margin_line(frame,params)
+    cutoff=margin_dark(params)
+    minimum=integer(params.get("minimum_mark_px",2),"Minimum printed mark width",1,1000)
+    purpose=register_purpose(params)
+    light,measured,ink,pieces=line_ink_pieces(frame,y,left,right,cutoff,minimum)
+    line=np.zeros(frame.shape,dtype=bool)
+    line[y,left:right+1]=True
+    guide={"original_row":y,"source_columns":[left,right],"ink_maximum":cutoff,
+           "minimum_mark_px":minimum,"register_purpose":purpose,"marks":pieces,
            "grid":list(frame.shape),"scale_mm":frame.metadata.mm_per_pixel}
+    if len(pieces)!=2:
+        usable=False
+        reason=("The saved row must contain exactly two printed marks for register evidence; "
+                f"{len(pieces)} meet the original ink threshold and minimum mark width.")
+    elif purpose=="column_position":
+        usable=True
+        reason="Two marks are stored as original column position evidence, each bound to its own column."
+    else:
+        usable=True
+        reason="Two marks are stored as plate spacing evidence; only their original column difference is binding."
     return {
         "title":"Margin register ledger","annotation":[[left,y],[right,y]],
         "statistics":{"measured_margin_pixels":int(measured.sum()),"dark_margin_pixels":int(ink.sum()),
-                      "listed_marks":len(pieces),"original_coverage":share(measured.sum(),line.sum())},
+                      "listed_marks":len(pieces),"original_coverage":share(measured.sum(),int(right-left+1)),
+                      "register_purpose":purpose},
         "original_marks":pieces,"guidance":guide,
+        "decision":{"usable":usable,"reason":reason},
         "legend":"Reports the printed marks actually measured across one original paper margin.",
-    },{"main":np.where(measured,light,np.nan),"support":measured,"selection":ink,"uncertain":line&~native}
+    },{"main":np.where(measured,light,np.nan),"support":measured,"selection":ink,"uncertain":line&~measured}
 
 
 def margin_profile(frame,params):

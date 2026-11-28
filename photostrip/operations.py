@@ -36,7 +36,7 @@ TOOLS = OrderedDict([
     ("margin-profile", Operation("Original paper margin profile", "Paper diagnosis", 1, 1, "line", margins.margin_profile,
                                   {"ink_maximum":.18}, "path", "linear light")),
     ("margin-ledger", Operation("Margin register ledger", "Paper diagnosis", 1, 1, "line", margins.margin_ledger,
-                                 {"ink_maximum":.18,"minimum_mark_px":2}, "selection", "pixels")),
+                                 {"ink_maximum":.18,"minimum_mark_px":2,"register_purpose":"column_position"}, "selection", "pixels")),
     ("paper-grid", Operation("Fixed original paper density grid", "Paper diagnosis", 1, 1, "polygon", paper_repeat.proof_cells,
                               {"cell_px":16}, "selection", "linear light")),
     ("proof-repeat", Operation("Contact proof repeat", "Repeat examination", 1, 1, "polygon", paper_repeat.proof_repeat,

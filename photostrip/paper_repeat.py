@@ -4,7 +4,7 @@ from scipy.ndimage import binary_erosion
 
 from .colour import luminance_from_frame,rgb_lab
 from .cover import share
-from .margins import margin_dark,original_margin_line
+from .margins import REGISTER_PURPOSES, margin_dark,original_margin_line,line_ink_pieces
 from .spatial import read_polygon
 from .strip import box_mask,fixed_bounds
 from .values import InputError,integer,mapping,rounded,sequence,value_range
@@ -38,40 +38,87 @@ def proof_repeat(frame,params):
     },{"main":np.where(measured,light,np.nan),"support":measured,"selection":measured,"uncertain":region&~native}
 
 
+def _saved_margin_guide(frame,raw):
+    guide=stored_geometry(frame,raw)
+    h,w=frame.shape
+    start,end=sequence(guide.get("source_columns"),"Saved margin row endpoints",2,2)
+    left=integer(start,"First original margin column",0,w-1)
+    right=integer(end,"Last original margin column",left,w-1)
+    y=integer(guide.get("original_row"),"Saved original margin row",0,h-1)
+    limit=margin_dark(guide)
+    minimum=integer(guide.get("minimum_mark_px",2),"Saved minimum printed mark width",1,1000)
+    purpose=guide.get("register_purpose","column_position")
+    if purpose not in REGISTER_PURPOSES:
+        raise InputError("The saved margin register purpose is not recognised.")
+    archived=sequence(guide.get("marks"),"Saved original margin marks",0,w)
+    return left,right,y,limit,minimum,purpose,archived
+
+
+def _register_decision(purpose,archived,measured):
+    if len(archived)!=2 or len(measured)!=2:
+        return {"usable":False,
+                "reason":"Missing evidence: the old method cannot present exactly two measured original marks."}
+    old_centres=[int(mark["native_anchor_xy"][0]) for mark in archived]
+    new_centres=[int(mark["native_anchor_xy"][0]) for mark in measured]
+    shifts=[new-old for old,new in zip(old_centres,new_centres,strict=True)]
+    if purpose=="column_position":
+        holds=[new==old for old,new in zip(old_centres,new_centres,strict=True)]
+        reason=("Both measured centres remain on their own original columns." if all(holds) else
+                "Column position evidence fails: a measured centre left its own original column; "
+                "a common translation is not original column alignment.")
+        return {"usable":all(holds),"purpose":purpose,"old_anchor_columns":old_centres,
+                "measured_anchor_columns":new_centres,"column_shifts":shifts,"checks":holds,"reason":reason}
+    old_gap=old_centres[1]-old_centres[0]
+    new_gap=new_centres[1]-new_centres[0]
+    gap_holds=new_gap==old_gap
+    reason=("The original column difference between the two centres matches the first photograph; "
+            "common displacement is tolerated but does not establish original column alignment."
+            if gap_holds else
+            "Plate spacing evidence fails: the original column difference between the two centres "
+            "no longer matches the first photograph.")
+    return {"usable":gap_holds,"purpose":purpose,"old_anchor_columns":old_centres,
+            "measured_anchor_columns":new_centres,"column_shifts":shifts,
+            "old_column_difference":old_gap,"measured_column_difference":new_gap,
+            "checks":[gap_holds],"reason":reason}
+
+
 def margin_repeat(frame,params):
-    raw=params.get("margin_finding")
-    segments=[]
-    if raw is None:
+    if params.get("margin_finding") is None:
         y,left,right=original_margin_line(frame,params)
         limit=margin_dark(params)
+        minimum=integer(params.get("minimum_mark_px",2),"Minimum printed mark width",1,1000)
+        purpose=None
+        archived=[]
     else:
-        guide=stored_geometry(frame,raw)
-        h,w=frame.shape
-        start,end=sequence(guide.get("source_columns"),"Saved margin row endpoints",2,2)
-        left=integer(start,"First original margin column",0,w-1)
-        right=integer(end,"Last original margin column",left,w-1)
-        y=integer(guide.get("original_row"),"Saved original margin row",0,h-1)
-        limit=margin_dark(guide)
-        segments=sequence(guide.get("marks"),"Saved original margin marks",0,w)
+        left,right,y,limit,minimum,purpose,archived=_saved_margin_guide(frame,params["margin_finding"])
+    light,observed,ink,pieces=line_ink_pieces(frame,y,left,right,limit,minimum)
     line=np.zeros(frame.shape,dtype=bool)
     line[y,left:right+1]=True
-    light,native=luminance_from_frame(frame)
-    observed=line&native
-    ink=observed&(light<=limit)
     rows=[]
-    for old in segments:
+    for old in archived:
         record=mapping(old,"Archived printed mark")
         a=integer(record.get("source_start_column"),"First column of original mark",left,right)
         b=integer(record.get("source_end_column"),"Last column of original mark",a,right)
         rows.append({"original_row":y,"original_start":a,"original_end":b,
                      "observed_pixels":int(observed[y,a:b+1].sum()),"dark_pixels":int(ink[y,a:b+1].sum())})
-    return {
+    measured_marks=[{"original_row":y,"original_start":mark["source_start_column"],
+                     "original_end":mark["source_end_column"],"native_ink_pixels":mark["native_ink_pixels"],
+                     "anchor_column":mark["native_anchor_xy"][0]} for mark in pieces]
+    statistics={"expected_original_margin_pixels":int(line.sum()),"observed_original_margin_pixels":int(observed.sum()),
+                "dark_original_margin_pixels":int(ink.sum()),"original_margin_coverage":share(observed.sum(),line.sum()),
+                "measured_mark_count":len(pieces)}
+    report={
         "title":"Margin register repeat","annotation":[[left,y],[right,y]],
-        "statistics":{"expected_original_margin_pixels":int(line.sum()),"observed_original_margin_pixels":int(observed.sum()),
-                      "dark_original_margin_pixels":int(ink.sum()),"original_margin_coverage":share(observed.sum(),line.sum())},
-        "original_marks":rows,
+        "statistics":statistics,
+        "original_marks":rows,"measured_marks":measured_marks,
         "legend":"Reopens actual saved paper margin evidence and reads its original printed marks.",
-    },{"main":np.where(observed,light,np.nan),"support":observed,"selection":ink,"uncertain":line&~native}
+    }
+    if purpose is not None:
+        decision=_register_decision(purpose,archived,pieces)
+        report["decision"]=decision
+        statistics["register_purpose"]=purpose
+        statistics["register_check_passed"]=decision["usable"]
+    return report,{"main":np.where(observed,light,np.nan),"support":observed,"selection":ink,"uncertain":line&~observed}
 
 
 def proof_cells(frame,params):

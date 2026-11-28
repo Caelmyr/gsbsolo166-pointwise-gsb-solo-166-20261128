@@ -9,6 +9,7 @@ const labels = {
   min_change:"Minimum crossing contrast", shift_x:"Horizontal shift (px)", shift_y:"Vertical shift (px)",
   second_shift_x:"Second photo horizontal shift (px)", second_shift_y:"Second photo vertical shift (px)",
   ink_maximum:"Maximum original mark light", minimum_mark_px:"Minimum original mark width",
+  register_purpose:"Saved margin register purpose",
   proof_window:"Paper window", white_minimum:"Minimum blank paper light", difference_minimum:"Minimum paired paper light change",
   gap_ceiling:"Dark gap light threshold",
   cell_px:"Section cell size (px)", rim_px:"Optical border width (px)", minimum_light:"Minimum original light",
@@ -256,9 +257,10 @@ async function listSpots() {
 }
 function configureField(key, initial) {
   const label = make("label", itemLabel(key), "field");
-  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes), proof_window:["auto","first","second"]};
+  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes), proof_window:["auto","first","second"],
+    register_purpose:[["column_position","Original column position"],["plate_spacing","Plate spacing only"]]};
   const entry = options[key] ? make("select") : make("input");
-  if (options[key]) entry.append(...options[key].map(value => option(value,value)));
+  if (options[key]) entry.append(...options[key].map(value => option(Array.isArray(value) ? value[0] : value, Array.isArray(value) ? value[1] : value)));
   if (typeof initial === "number") {
     entry.type = "number";
     entry.step = "any";
@@ -280,7 +282,7 @@ function updateFields() {
   };
   element("drawing-instructions").textContent = {
     "proof-crop":"Mark the original corners of two equal paper windows.",
-    "margin-ledger":"Mark two positions on the same original row across the paper margin.",
+    "margin-ledger":"Mark two positions on the same original row; save a short row containing exactly two marks and choose the register purpose.",
   }[operation()] || instructions[tool.drawing];
   element("parameter-fields").replaceChildren(...Object.entries(tool.defaults).map(([field, value]) => configureField(field,value)));
   element("advanced").value = "";
@@ -296,7 +298,7 @@ function updateFields() {
       {label:"P-5C",body_xyxy:[291,61,413,207],witness_xyxy:[299,220,316,239]}]},
     "margin-profile":{points:[[45,251],[429,251]]},
     "proof-repeat":{points:[[31,42],[360,42],[360,245],[31,245]]},
-    "margin-ledger":{points:[[45,251],[429,251]]},
+    "margin-ledger":{points:[[45,251],[200,251]]},
   };
   element("advanced").placeholder = JSON.stringify(examples[operation()] || {});
   configureControlPatches(state.current?.measurement.synthetic && examples[operation()]);
@@ -347,7 +349,8 @@ const savedInput = {
   "proof-repeat": {source:"proof-crop", parameter:"proof_finding", label:"Saved contact proof",
     readout:guide => "paper window " + guide.window},
   "margin-repeat": {source:"margin-ledger", parameter:"margin_finding", label:"Saved margin register",
-    readout:guide => "original margin row " + guide.original_row},
+    readout:guide => "original margin row " + guide.original_row + " · " +
+      (guide.register_purpose === "plate_spacing" ? "plate spacing" : "column position")},
 };
 
 function updateSavedOriginalField() {
