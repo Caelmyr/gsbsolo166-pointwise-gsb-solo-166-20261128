@@ -1,0 +1,15 @@
+name: photostrip-169
+services:
+  workbench:
+    build: .
+    image: photostrip-inspection:169
+    init: true
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:${PHOTOSTRIP_PORT:-8227}:8080"
+    environment:
+      PHOTOSTRIP_DATA: /data
+    volumes:
+      - survey-evidence:/data
+volumes:
+  survey-evidence:
