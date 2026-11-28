@@ -1,0 +1,117 @@
+{
+  "passed": 22,
+  "total": 22,
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "saved order equals ground-truth chain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every segment used exactly once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unique feasible chain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "fixed lead/tail respected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all five joints cell-wise match",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "preference pair P5-02->P5-03 kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "preference pair P5-06->P5-01 split",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "row 1 witness flips detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "row 4 splice flip detected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "two pending cells on row 6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "pending cells did not erase other-row mismatches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "all rows attested in saved order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "witness numbers unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger 1 verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger 2 verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat window 1 retake",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat window 2 retake",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger_result eligible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger2_result eligible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat_result eligible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "repeat2_result eligible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "grid_result eligible",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

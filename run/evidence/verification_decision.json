@@ -1,0 +1,76 @@
+{
+  "saved_order": [
+    "P5-01",
+    "P5-02",
+    "P5-03",
+    "P5-04",
+    "P5-05",
+    "P5-06"
+  ],
+  "lead": "P5-01",
+  "tail": "P5-06",
+  "row_attestation": [
+    {
+      "splice_position": 1,
+      "segment": "P5-01",
+      "paper_row": 3,
+      "witness_number": "1A7",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    },
+    {
+      "splice_position": 2,
+      "segment": "P5-02",
+      "paper_row": 5,
+      "witness_number": "3B2",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    },
+    {
+      "splice_position": 3,
+      "segment": "P5-03",
+      "paper_row": 1,
+      "witness_number": "5C9",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    },
+    {
+      "splice_position": 4,
+      "segment": "P5-04",
+      "paper_row": 6,
+      "witness_number": "2D4",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    },
+    {
+      "splice_position": 5,
+      "segment": "P5-05",
+      "paper_row": 4,
+      "witness_number": "4E6",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    },
+    {
+      "splice_position": 6,
+      "segment": "P5-06",
+      "paper_row": 2,
+      "witness_number": "6F1",
+      "witness_cells_measured": 24,
+      "attested_on_original": true
+    }
+  ],
+  "all_joints_cellwise_match": true,
+  "all_rows_attested_on_original": true,
+  "repeat_mismatch_rows": [
+    1,
+    4
+  ],
+  "repeat_pending_rows": [
+    6
+  ],
+  "repeat_mismatch_count": 3,
+  "repeat_pending_count": 2,
+  "original_roll_verifiable": true,
+  "repeat_verifiable": false,
+  "verdict": "VERIFY the original-proof splice order: every row is attested by its unique witness number and all five joints match cell by cell. The repeat scan is NOT verifiable because rows [1, 4] carry ink/paper transpositions; rows [6] hold unmeasured pending cells that stay open."
+}

@@ -1,0 +1,193 @@
+{
+  "array_hash": "af88dc6b841d7d6e06c2cdbfb01a157530fd2dcb815c8c208ea46bd34c9d149b",
+  "captures": [
+    "51b1975a4b624dd384bedf204fdc9360"
+  ],
+  "created_at": "2026-11-28T19:31:30+00:00",
+  "fingerprint": "eb8fe2f49867adad2b9471ccffc62ad9f8596b929240afca186d1c437417bd6f",
+  "id": "fb4c636af9594b03ab92d448b2cb355e",
+  "operation": "proof-repeat",
+  "params": {
+    "proof_finding": {
+      "bounds_xyxy": [
+        18,
+        28,
+        540,
+        165
+      ],
+      "corners": [
+        [
+          18,
+          28
+        ],
+        [
+          540,
+          28
+        ],
+        [
+          540,
+          165
+        ],
+        [
+          18,
+          165
+        ]
+      ],
+      "expected_paper_pixels": 72174,
+      "grid": [
+        392,
+        560
+      ],
+      "measured_paper_coverage": 1.0,
+      "measured_paper_pixels": 72174,
+      "paper_size_mm": [
+        83.68,
+        22.08
+      ],
+      "paper_size_px": [
+        523,
+        138
+      ],
+      "scale_mm": 0.16,
+      "subjects": [
+        {
+          "body_xyxy": [
+            60,
+            32,
+            300,
+            70
+          ],
+          "label": "P5-03",
+          "witness_xyxy": [
+            249,
+            39,
+            285,
+            63
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            78,
+            300,
+            116
+          ],
+          "label": "P5-06",
+          "witness_xyxy": [
+            249,
+            85,
+            285,
+            109
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            124,
+            300,
+            162
+          ],
+          "label": "P5-01",
+          "witness_xyxy": [
+            249,
+            131,
+            285,
+            155
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            170,
+            300,
+            208
+          ],
+          "label": "P5-05",
+          "witness_xyxy": [
+            249,
+            177,
+            285,
+            201
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            216,
+            300,
+            254
+          ],
+          "label": "P5-02",
+          "witness_xyxy": [
+            249,
+            223,
+            285,
+            247
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            262,
+            300,
+            300
+          ],
+          "label": "P5-04",
+          "witness_xyxy": [
+            249,
+            269,
+            285,
+            293
+          ]
+        }
+      ],
+      "window": 1
+    }
+  },
+  "report": {
+    "annotation": [
+      [
+        18,
+        28
+      ],
+      [
+        540,
+        28
+      ],
+      [
+        540,
+        165
+      ],
+      [
+        18,
+        165
+      ]
+    ],
+    "captures": [
+      {
+        "capture_time": "2026-11-28T07:14:00+00:00",
+        "id": "51b1975a4b624dd384bedf204fdc9360",
+        "name": "P-5 · Same-grid proof repeat"
+      }
+    ],
+    "default_layer": "selection",
+    "legend": "Reviews measured detector support in the actual saved physical paper window.",
+    "statistics": {
+      "expected_paper_pixels": 72174,
+      "mean_original_paper_light": 0.821286,
+      "measured_paper_pixels": 72174,
+      "original_paper_coverage": 1.0
+    },
+    "title": "Contact proof repeat",
+    "unit": "linear light"
+  },
+  "source": [
+    {
+      "frame_hash": "35216ca13c7e0093a7c875982209d3ae14e5eb75e190e7e075b3d67281ab3b8e",
+      "id": "51b1975a4b624dd384bedf204fdc9360",
+      "measurement_hash": "e58233d1e0ce606f62f4b4f650f3a003d10bf60b2165cbb5fbf8e328c6b02b32"
+    }
+  ],
+  "title": "Contact proof repeat",
+  "workspace_id": "b1cc2a9faf4f40d9a6a3d83822e12a52"
+}

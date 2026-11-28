@@ -1,0 +1,92 @@
+{
+  "ink_limit": 0.4,
+  "directed_edges": [
+    [
+      "P5-01",
+      "P5-02"
+    ],
+    [
+      "P5-02",
+      "P5-03"
+    ],
+    [
+      "P5-03",
+      "P5-04"
+    ],
+    [
+      "P5-04",
+      "P5-05"
+    ],
+    [
+      "P5-05",
+      "P5-06"
+    ]
+  ],
+  "feasible_chain_count": 1,
+  "unique_order": true,
+  "lead": "P5-01",
+  "tail": "P5-06",
+  "saved_order": [
+    "P5-01",
+    "P5-02",
+    "P5-03",
+    "P5-04",
+    "P5-05",
+    "P5-06"
+  ],
+  "preference_pairs": [
+    {
+      "pair": [
+        "P5-02",
+        "P5-03"
+      ],
+      "kept": true,
+      "note": "adjacent in the only feasible roll"
+    },
+    {
+      "pair": [
+        "P5-06",
+        "P5-01"
+      ],
+      "kept": false,
+      "note": "would close the roll into a loop against the fixed lead/tail"
+    }
+  ],
+  "split_pair": [
+    "P5-06",
+    "P5-01"
+  ],
+  "roll_connected": true,
+  "joints_verified": [
+    {
+      "position": 1,
+      "from": "P5-01",
+      "to": "P5-02",
+      "cellwise_match": true
+    },
+    {
+      "position": 2,
+      "from": "P5-02",
+      "to": "P5-03",
+      "cellwise_match": true
+    },
+    {
+      "position": 3,
+      "from": "P5-03",
+      "to": "P5-04",
+      "cellwise_match": true
+    },
+    {
+      "position": 4,
+      "from": "P5-04",
+      "to": "P5-05",
+      "cellwise_match": true
+    },
+    {
+      "position": 5,
+      "from": "P5-05",
+      "to": "P5-06",
+      "cellwise_match": true
+    }
+  ]
+}

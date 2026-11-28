@@ -1,0 +1,116 @@
+{
+  "witness_attendance": [
+    {
+      "row": 1,
+      "name": "P5-03",
+      "witness": "5C9",
+      "present_on_original": true,
+      "present_on_repeat": true
+    },
+    {
+      "row": 2,
+      "name": "P5-06",
+      "witness": "6F1",
+      "present_on_original": true,
+      "present_on_repeat": true
+    },
+    {
+      "row": 3,
+      "name": "P5-01",
+      "witness": "1A7",
+      "present_on_original": true,
+      "present_on_repeat": true
+    },
+    {
+      "row": 4,
+      "name": "P5-05",
+      "witness": "4E6",
+      "present_on_original": true,
+      "present_on_repeat": true
+    },
+    {
+      "row": 5,
+      "name": "P5-02",
+      "witness": "3B2",
+      "present_on_original": true,
+      "present_on_repeat": true
+    },
+    {
+      "row": 6,
+      "name": "P5-04",
+      "witness": "2D4",
+      "present_on_original": true,
+      "present_on_repeat": true
+    }
+  ],
+  "mismatch_count": 3,
+  "pending_count": 2,
+  "mismatches": [
+    {
+      "row": 1,
+      "area": "witness grid",
+      "cell": [
+        0,
+        0
+      ],
+      "proof1": "paper",
+      "proof2": "ink",
+      "status": "mismatch"
+    },
+    {
+      "row": 1,
+      "area": "witness grid",
+      "cell": [
+        2,
+        3
+      ],
+      "proof1": "ink",
+      "proof2": "paper",
+      "status": "mismatch"
+    },
+    {
+      "row": 4,
+      "area": "left splice panel",
+      "cell": [
+        3,
+        1
+      ],
+      "proof1": "ink",
+      "proof2": "paper",
+      "status": "mismatch"
+    }
+  ],
+  "pending_cells": [
+    {
+      "row": 6,
+      "area": "right splice panel",
+      "cell": [
+        1,
+        2
+      ],
+      "proof1": "paper",
+      "proof2": "unmeasured",
+      "status": "pending"
+    },
+    {
+      "row": 6,
+      "area": "right splice panel",
+      "cell": [
+        4,
+        5
+      ],
+      "proof1": "ink",
+      "proof2": "unmeasured",
+      "status": "pending"
+    }
+  ],
+  "rows_with_positive_evidence": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "all_rows_attested": true
+}

@@ -1,0 +1,682 @@
+{
+  "array_hash": "ca1bdba402f0946dd8d09b271abf325758af9e117ffdab0b52852c2d09e80f96",
+  "captures": [
+    "bbd27ee4638d424d840a14d5de22186b"
+  ],
+  "created_at": "2026-11-28T19:31:30+00:00",
+  "fingerprint": "51c8106c56bac93fb2c54bf0d6748ffa1cc6bf3c9424f875ccbcd0f1b5d9e1b7",
+  "id": "dec4b41f8b4a4c4d95dea4b45806f999",
+  "operation": "proof-crop",
+  "params": {
+    "ink_maximum": 0.4,
+    "points": [
+      [
+        18,
+        28
+      ],
+      [
+        540,
+        165
+      ],
+      [
+        18,
+        166
+      ],
+      [
+        540,
+        303
+      ]
+    ],
+    "proof_window": "first",
+    "saved_splice_order": [
+      "P5-01",
+      "P5-02",
+      "P5-03",
+      "P5-04",
+      "P5-05",
+      "P5-06"
+    ],
+    "split_preference_pair": [
+      "P5-06",
+      "P5-01"
+    ],
+    "subjects": [
+      {
+        "body_xyxy": [
+          60,
+          32,
+          300,
+          70
+        ],
+        "label": "P5-03",
+        "witness_xyxy": [
+          249,
+          39,
+          285,
+          63
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          78,
+          300,
+          116
+        ],
+        "label": "P5-06",
+        "witness_xyxy": [
+          249,
+          85,
+          285,
+          109
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          124,
+          300,
+          162
+        ],
+        "label": "P5-01",
+        "witness_xyxy": [
+          249,
+          131,
+          285,
+          155
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          170,
+          300,
+          208
+        ],
+        "label": "P5-05",
+        "witness_xyxy": [
+          249,
+          177,
+          285,
+          201
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          216,
+          300,
+          254
+        ],
+        "label": "P5-02",
+        "witness_xyxy": [
+          249,
+          223,
+          285,
+          247
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          262,
+          300,
+          300
+        ],
+        "label": "P5-04",
+        "witness_xyxy": [
+          249,
+          269,
+          285,
+          293
+        ]
+      }
+    ]
+  },
+  "report": {
+    "annotation": [
+      [
+        18,
+        28
+      ],
+      [
+        540,
+        28
+      ],
+      [
+        540,
+        165
+      ],
+      [
+        18,
+        165
+      ]
+    ],
+    "captures": [
+      {
+        "capture_time": "2026-11-28T07:00:00+00:00",
+        "id": "bbd27ee4638d424d840a14d5de22186b",
+        "name": "P-5 · Original contact proof"
+      }
+    ],
+    "default_layer": "selection",
+    "guidance": {
+      "bounds_xyxy": [
+        18,
+        28,
+        540,
+        165
+      ],
+      "corners": [
+        [
+          18,
+          28
+        ],
+        [
+          540,
+          28
+        ],
+        [
+          540,
+          165
+        ],
+        [
+          18,
+          165
+        ]
+      ],
+      "expected_paper_pixels": 72174,
+      "grid": [
+        392,
+        560
+      ],
+      "measured_paper_coverage": 1.0,
+      "measured_paper_pixels": 72174,
+      "paper_size_mm": [
+        83.68,
+        22.08
+      ],
+      "paper_size_px": [
+        523,
+        138
+      ],
+      "scale_mm": 0.16,
+      "subjects": [
+        {
+          "body_xyxy": [
+            60,
+            32,
+            300,
+            70
+          ],
+          "label": "P5-03",
+          "witness_xyxy": [
+            249,
+            39,
+            285,
+            63
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            78,
+            300,
+            116
+          ],
+          "label": "P5-06",
+          "witness_xyxy": [
+            249,
+            85,
+            285,
+            109
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            124,
+            300,
+            162
+          ],
+          "label": "P5-01",
+          "witness_xyxy": [
+            249,
+            131,
+            285,
+            155
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            170,
+            300,
+            208
+          ],
+          "label": "P5-05",
+          "witness_xyxy": [
+            249,
+            177,
+            285,
+            201
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            216,
+            300,
+            254
+          ],
+          "label": "P5-02",
+          "witness_xyxy": [
+            249,
+            223,
+            285,
+            247
+          ]
+        },
+        {
+          "body_xyxy": [
+            60,
+            262,
+            300,
+            300
+          ],
+          "label": "P5-04",
+          "witness_xyxy": [
+            249,
+            269,
+            285,
+            293
+          ]
+        }
+      ],
+      "window": 1
+    },
+    "legend": "Compares two fixed equal paper windows and stores the actual selected crop coordinates.",
+    "source_register": [
+      {
+        "body_xyxy": [
+          60,
+          32,
+          300,
+          70
+        ],
+        "label": "P5-03",
+        "witness_xyxy": [
+          249,
+          39,
+          285,
+          63
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          78,
+          300,
+          116
+        ],
+        "label": "P5-06",
+        "witness_xyxy": [
+          249,
+          85,
+          285,
+          109
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          124,
+          300,
+          162
+        ],
+        "label": "P5-01",
+        "witness_xyxy": [
+          249,
+          131,
+          285,
+          155
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          170,
+          300,
+          208
+        ],
+        "label": "P5-05",
+        "witness_xyxy": [
+          249,
+          177,
+          285,
+          201
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          216,
+          300,
+          254
+        ],
+        "label": "P5-02",
+        "witness_xyxy": [
+          249,
+          223,
+          285,
+          247
+        ]
+      },
+      {
+        "body_xyxy": [
+          60,
+          262,
+          300,
+          300
+        ],
+        "label": "P5-04",
+        "witness_xyxy": [
+          249,
+          269,
+          285,
+          293
+        ]
+      }
+    ],
+    "statistics": {
+      "chosen_window": 1,
+      "listed_paper_windows": 2,
+      "paper_height_px": 138,
+      "paper_width_px": 523,
+      "registered_originals": 6
+    },
+    "title": "Contact proof crop ledger",
+    "unit": "original pixels",
+    "windows": [
+      {
+        "bounds_xyxy": [
+          18,
+          28,
+          540,
+          165
+        ],
+        "corners": [
+          [
+            18,
+            28
+          ],
+          [
+            540,
+            28
+          ],
+          [
+            540,
+            165
+          ],
+          [
+            18,
+            165
+          ]
+        ],
+        "expected_paper_pixels": 72174,
+        "grid": [
+          392,
+          560
+        ],
+        "measured_paper_coverage": 1.0,
+        "measured_paper_pixels": 72174,
+        "paper_size_mm": [
+          83.68,
+          22.08
+        ],
+        "paper_size_px": [
+          523,
+          138
+        ],
+        "scale_mm": 0.16,
+        "subjects": [
+          {
+            "body_xyxy": [
+              60,
+              32,
+              300,
+              70
+            ],
+            "label": "P5-03",
+            "witness_xyxy": [
+              249,
+              39,
+              285,
+              63
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              78,
+              300,
+              116
+            ],
+            "label": "P5-06",
+            "witness_xyxy": [
+              249,
+              85,
+              285,
+              109
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              124,
+              300,
+              162
+            ],
+            "label": "P5-01",
+            "witness_xyxy": [
+              249,
+              131,
+              285,
+              155
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              170,
+              300,
+              208
+            ],
+            "label": "P5-05",
+            "witness_xyxy": [
+              249,
+              177,
+              285,
+              201
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              216,
+              300,
+              254
+            ],
+            "label": "P5-02",
+            "witness_xyxy": [
+              249,
+              223,
+              285,
+              247
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              262,
+              300,
+              300
+            ],
+            "label": "P5-04",
+            "witness_xyxy": [
+              249,
+              269,
+              285,
+              293
+            ]
+          }
+        ],
+        "window": 1
+      },
+      {
+        "bounds_xyxy": [
+          18,
+          166,
+          540,
+          303
+        ],
+        "corners": [
+          [
+            18,
+            166
+          ],
+          [
+            540,
+            166
+          ],
+          [
+            540,
+            303
+          ],
+          [
+            18,
+            303
+          ]
+        ],
+        "expected_paper_pixels": 72174,
+        "grid": [
+          392,
+          560
+        ],
+        "measured_paper_coverage": 1.0,
+        "measured_paper_pixels": 72174,
+        "paper_size_mm": [
+          83.68,
+          22.08
+        ],
+        "paper_size_px": [
+          523,
+          138
+        ],
+        "scale_mm": 0.16,
+        "subjects": [
+          {
+            "body_xyxy": [
+              60,
+              32,
+              300,
+              70
+            ],
+            "label": "P5-03",
+            "witness_xyxy": [
+              249,
+              39,
+              285,
+              63
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              78,
+              300,
+              116
+            ],
+            "label": "P5-06",
+            "witness_xyxy": [
+              249,
+              85,
+              285,
+              109
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              124,
+              300,
+              162
+            ],
+            "label": "P5-01",
+            "witness_xyxy": [
+              249,
+              131,
+              285,
+              155
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              170,
+              300,
+              208
+            ],
+            "label": "P5-05",
+            "witness_xyxy": [
+              249,
+              177,
+              285,
+              201
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              216,
+              300,
+              254
+            ],
+            "label": "P5-02",
+            "witness_xyxy": [
+              249,
+              223,
+              285,
+              247
+            ]
+          },
+          {
+            "body_xyxy": [
+              60,
+              262,
+              300,
+              300
+            ],
+            "label": "P5-04",
+            "witness_xyxy": [
+              249,
+              269,
+              285,
+              293
+            ]
+          }
+        ],
+        "window": 2
+      }
+    ]
+  },
+  "source": [
+    {
+      "frame_hash": "25f1ace48cc4f626c77af7fc96e5103846a80a47885caab38bffce659442384b",
+      "id": "bbd27ee4638d424d840a14d5de22186b",
+      "measurement_hash": "6eaf68eeea4d00204226aba04ce3b057a5a0a40038c5beca0534ecc0ba136ae3"
+    }
+  ],
+  "title": "Contact proof crop ledger",
+  "workspace_id": "b1cc2a9faf4f40d9a6a3d83822e12a52"
+}
